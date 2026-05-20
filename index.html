@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="HIT Janta Party — From Memes to Movement. The internet's political party. Voice of the Real Janta." />
+<meta name="keywords" content="HJP, HIT Janta Party, internet movement, meme politics, Gen-Z India" />
+<meta property="og:title" content="HIT Janta Party — Voice of the Internet" />
+<meta property="og:description" content="From Memes to Movement. Built by Youth. Powered by Ideas." />
+<title>HJP · HIT Janta Party — Voice of the Internet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=JetBrains+Mono:wght@400;600;800&family=Outfit:wght@300;400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707;
+  --bg-2:#0d0d0f;
+  --ink:#f6f5f1;
+  --muted:#9a9893;
+  --saffron:#ff7a1a;
+  --saffron-hot:#ff4500;
+  --saffron-glow:#ffb066;
+  --neon:#ffd166;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.14);
+  --green:#69ffb0;
+  --red:#ff3a3a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{background:var(--bg);color:var(--ink);font-family:'Outfit',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{cursor:none}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:none;background:none;border:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ============ CUSTOM CURSOR ============ */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s, height .25s, background .25s}
+.cursor-dot{width:6px;height:6px;background:var(--saffron);border-radius:50%;box-shadow:0 0 12px var(--saffron-hot)}
+.cursor-ring{width:34px;height:34px;border:1.5px solid var(--saffron);border-radius:50%;mix-blend-mode:difference}
+.cursor-ring.hover{width:64px;height:64px;background:rgba(255,122,26,.12);border-color:var(--neon)}
+@media (hover:none){body{cursor:auto}.cursor-dot,.cursor-ring{display:none}button,a{cursor:pointer}}
+
+/* ============ LOADER ============ */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease, visibility .8s}
+#loader.gone{opacity:0;visibility:hidden}
+.loader-logo{font-family:'Anton',sans-serif;font-size:clamp(70px,14vw,180px);letter-spacing:-.04em;line-height:.85;background:linear-gradient(180deg,var(--neon),var(--saffron-hot));-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.loader-logo::after{content:'';position:absolute;left:0;right:0;bottom:-14px;height:3px;background:var(--saffron);transform-origin:left;animation:loadBar 1.8s cubic-bezier(.7,.05,.2,1) forwards}
+@keyframes loadBar{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.loader-sub{margin-top:30px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.4em;color:var(--muted);text-transform:uppercase}
+.loader-sub span{color:var(--saffron)}
+
+/* ============ BACKGROUND ATMOSPHERE ============ */
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+.bg-noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.bg-glow{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg-glow::before,.bg-glow::after{content:'';position:absolute;width:60vw;height:60vw;border-radius:50%;filter:blur(140px);opacity:.35;animation:float 14s ease-in-out infinite}
+.bg-glow::before{background:var(--saffron-hot);top:-20%;left:-10%}
+.bg-glow::after{background:#ff9d2e;bottom:-30%;right:-15%;animation-delay:-7s;opacity:.25}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-30px)}}
+
+/* ============ NAV ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 32px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(20px) saturate(180%);background:rgba(7,7,7,.55);border-bottom:1px solid var(--line);transition:padding .3s}
+nav.scrolled{padding:12px 32px;background:rgba(7,7,7,.85)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Anton',sans-serif;font-size:24px;letter-spacing:.02em}
+.logo-mark{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--saffron-hot),var(--neon));display:grid;place-items:center;font-family:'Anton',sans-serif;color:#000;font-size:22px;position:relative;overflow:hidden}
+.logo-mark::before{content:'';position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.5),transparent);animation:spin 4s linear infinite}
+.logo-mark span{position:relative;z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo strong{background:linear-gradient(180deg,#fff,#bbb);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{padding:8px 14px;font-size:13px;font-weight:500;letter-spacing:.02em;border-radius:999px;transition:all .2s;color:#c8c6c0}
+.nav-links a:hover{background:rgba(255,255,255,.05);color:var(--saffron-glow)}
+.nav-cta{padding:10px 18px !important;background:var(--saffron-hot);color:#000 !important;font-weight:600 !important}
+.nav-cta:hover{background:var(--neon) !important;box-shadow:0 0 30px var(--saffron-hot)}
+.nav-toggle{display:none;font-size:24px}
+@media (max-width:900px){
+  .nav-links{position:fixed;top:0;right:0;bottom:0;width:80vw;max-width:340px;flex-direction:column;background:rgba(7,7,7,.98);backdrop-filter:blur(20px);padding:90px 28px 28px;align-items:flex-start;gap:8px;transform:translateX(110%);transition:transform .4s cubic-bezier(.7,.05,.2,1);border-left:1px solid var(--line)}
+  .nav-links.open{transform:translateX(0)}
+  .nav-links a{font-size:16px;padding:12px 16px;width:100%}
+  .nav-toggle{display:block}
+  nav{padding:16px 20px}
+}
+
+/* ============ FLOATING SOCIAL ============ */
+.float-social{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:14px}
+.float-social a{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;background:rgba(13,13,15,.7);backdrop-filter:blur(8px);transition:.3s;font-size:14px}
+.float-social a:hover{background:var(--saffron-hot);color:#000;border-color:var(--saffron-hot);transform:scale(1.15);box-shadow:0 0 20px var(--saffron-hot)}
+@media (max-width:900px){.float-social{display:none}}
+
+/* ============ HERO ============ */
+.hero{min-height:100vh;position:relative;padding:140px 32px 80px;display:flex;flex-direction:column;justify-content:center;z-index:2;overflow:hidden}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--saffron-glow);text-transform:uppercase;margin-bottom:24px;padding:8px 16px;border:1px solid var(--line-2);border-radius:999px;width:fit-content;background:rgba(255,122,26,.06)}
+.hero-eyebrow .pulse{width:8px;height:8px;background:var(--saffron-hot);border-radius:50%;box-shadow:0 0 0 0 var(--saffron-hot);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,69,0,.7)}70%{box-shadow:0 0 0 14px rgba(255,69,0,0)}100%{box-shadow:0 0 0 0 rgba(255,69,0,0)}}
+
+.hero-title{font-family:'Anton',sans-serif;font-size:clamp(60px,14vw,220px);line-height:.82;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:20px;position:relative}
+.hero-title .l1{display:block;background:linear-gradient(180deg,#fff 30%,#777);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-title .l2{display:block;background:linear-gradient(180deg,var(--neon),var(--saffron-hot));-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.hero-title .l2::before{content:'जनता';position:absolute;right:0;top:-30px;font-family:'Tiro Devanagari Hindi',serif;font-size:.18em;color:var(--saffron);opacity:.4;letter-spacing:0;-webkit-text-fill-color:var(--saffron)}
+.hero-title .l3{display:block;color:#fff;font-family:'Bebas Neue',sans-serif;letter-spacing:.02em}
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;-webkit-background-clip:text;background-clip:text}
+.glitch::before{color:#ff003c;animation:glitch1 4s infinite;mix-blend-mode:screen}
+.glitch::after{color:#00f0ff;animation:glitch2 4s infinite;mix-blend-mode:screen}
+@keyframes glitch1{0%,90%,100%{transform:translate(0)}92%{transform:translate(-3px,2px)}94%{transform:translate(2px,-2px)}96%{transform:translate(-1px,1px)}}
+@keyframes glitch2{0%,90%,100%{transform:translate(0)}92%{transform:translate(3px,-2px)}94%{transform:translate(-2px,2px)}96%{transform:translate(1px,-1px)}}
+
+.hero-sub{max-width:620px;font-size:clamp(15px,1.4vw,19px);color:#bdbcb7;line-height:1.55;margin-top:28px;font-weight:400}
+.hero-sub strong{color:var(--saffron-glow);font-weight:600}
+
+.hero-actions{display:flex;gap:14px;margin-top:42px;flex-wrap:wrap}
+.btn{padding:16px 28px;font-weight:600;font-size:14px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;display:inline-flex;align-items:center;gap:10px;transition:all .3s;position:relative;overflow:hidden}
+.btn-primary{background:var(--saffron-hot);color:#000}
+.btn-primary:hover{background:var(--neon);box-shadow:0 12px 40px rgba(255,69,0,.6),0 0 0 1px var(--neon);transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line-2);color:#fff;background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--saffron);color:var(--saffron-glow);background:rgba(255,122,26,.08)}
+.btn .arrow{transition:transform .3s}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* hero side card */
+.hero-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:80px;border-top:1px solid var(--line);padding-top:28px;max-width:760px}
+.hero-meta div{padding:0 24px;border-left:1px solid var(--line)}
+.hero-meta div:first-child{border-left:none;padding-left:0}
+.hero-meta .k{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+.hero-meta .v{font-family:'Anton',sans-serif;font-size:clamp(28px,3.4vw,42px);background:linear-gradient(180deg,#fff,var(--saffron-glow));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* hero floating chips */
+.hero-chips{position:absolute;right:32px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:18px;z-index:3;pointer-events:none}
+.chip{padding:10px 16px;background:rgba(13,13,15,.7);backdrop-filter:blur(10px);border:1px solid var(--line-2);border-radius:14px;font-size:12px;color:#ddd;animation:floatY 5s ease-in-out infinite;font-family:'JetBrains Mono',monospace}
+.chip:nth-child(2){animation-delay:-1.5s;margin-left:30px}
+.chip:nth-child(3){animation-delay:-3s}
+.chip:nth-child(4){animation-delay:-4.5s;margin-left:30px}
+.chip .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 8px var(--green)}
+.chip.red .dot{background:var(--red);box-shadow:0 0 8px var(--red)}
+.chip.saf .dot{background:var(--saffron);box-shadow:0 0 8px var(--saffron)}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (max-width:1100px){.hero-chips{display:none}}
+
+/* ============ MARQUEE ============ */
+.marquee{padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0a0a0a;overflow:hidden;position:relative;z-index:2}
+.marquee-track{display:flex;gap:60px;animation:marquee 32s linear infinite;white-space:nowrap;font-family:'Anton',sans-serif;font-size:clamp(28px,4vw,52px);letter-spacing:.02em;text-transform:uppercase}
+.marquee-track span{display:flex;align-items:center;gap:60px;color:#fff}
+.marquee-track span::after{content:'★';color:var(--saffron-hot);font-size:.6em}
+.marquee-track .m-accent{background:linear-gradient(180deg,var(--neon),var(--saffron-hot));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ============ SECTION BASE ============ */
+section{position:relative;z-index:2;padding:120px 32px}
+.container{max-width:1280px;margin:0 auto}
+.section-tag{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--saffron-glow);text-transform:uppercase;margin-bottom:24px}
+.section-tag::before{content:'';width:30px;height:1px;background:var(--saffron)}
+.section-title{font-family:'Anton',sans-serif;font-size:clamp(40px,7vw,96px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:24px}
+.section-title .accent{background:linear-gradient(180deg,var(--neon),var(--saffron-hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-lead{font-size:clamp(15px,1.3vw,18px);color:#bdbcb7;max-width:640px;line-height:1.65;margin-bottom:60px}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-left h2{margin-bottom:30px}
+.about-points{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(13,13,15,.5)}
+.about-points .pt{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.3s;cursor:none;position:relative}
+.about-points .pt:nth-child(2n){border-right:none}
+.about-points .pt:nth-last-child(-n+2){border-bottom:none}
+.about-points .pt:hover{background:rgba(255,122,26,.06)}
+.about-points .pt .num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--saffron);letter-spacing:.2em;margin-bottom:10px}
+.about-points .pt h4{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;margin-bottom:6px;color:#fff}
+.about-points .pt p{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* ============ MANIFESTO ============ */
+.manifesto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+@media (max-width:1100px){.manifesto-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:680px){.manifesto-grid{grid-template-columns:1fr}}
+.m-card{padding:28px 24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(20,20,22,.7),rgba(10,10,12,.7));backdrop-filter:blur(10px);transition:.4s;position:relative;overflow:hidden;min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
+.m-card::before{content:'';position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,122,26,.15),transparent 40%);opacity:0;transition:opacity .4s;pointer-events:none}
+.m-card:hover::before{opacity:1}
+.m-card:hover{border-color:var(--saffron);transform:translateY(-4px)}
+.m-card .ico{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(255,122,26,.2),rgba(255,209,102,.1));display:grid;place-items:center;font-size:24px;margin-bottom:16px;border:1px solid var(--line-2)}
+.m-card .num{position:absolute;top:24px;right:24px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.2em}
+.m-card h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.03em;color:#fff;margin-bottom:8px;line-height:1.1}
+.m-card p{font-size:13px;color:#a8a6a0;line-height:1.55}
+.m-card .tag{margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--saffron);letter-spacing:.2em;text-transform:uppercase}
+
+/* ============ DASHBOARD ============ */
+.dash{background:radial-gradient(ellipse at top,rgba(255,122,26,.08),transparent 60%)}
+.dash-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+@media (max-width:1000px){.dash-grid{grid-template-columns:1fr}}
+.dash-card{padding:28px;border:1px solid var(--line);border-radius:22px;background:rgba(13,13,15,.7);backdrop-filter:blur(14px);position:relative;overflow:hidden}
+.dash-card .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dash-card .label .live{display:inline-flex;align-items:center;gap:6px;color:var(--red)}
+.dash-card .label .live::before{content:'';width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse 1.5s infinite}
+.dash-card .big{font-family:'Anton',sans-serif;font-size:clamp(50px,7vw,90px);line-height:.9;background:linear-gradient(180deg,#fff,var(--saffron-glow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dash-card .sub{color:var(--muted);font-size:13px;margin-top:10px;font-family:'JetBrains Mono',monospace}
+
+.india-map{position:relative;aspect-ratio:1/1;background:radial-gradient(circle at center,rgba(255,122,26,.05),transparent);border-radius:16px;margin-top:16px}
+.india-map svg{width:100%;height:100%}
+.map-dot{fill:var(--saffron-hot);filter:drop-shadow(0 0 6px var(--saffron-hot));animation:dotPulse 2s infinite}
+.map-dot:nth-child(odd){animation-delay:-.5s}
+.map-dot:nth-child(3n){animation-delay:-1s}
+@keyframes dotPulse{0%,100%{r:3;opacity:.7}50%{r:6;opacity:1}}
+
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.stat-card{padding:22px;border:1px solid var(--line);border-radius:16px;background:rgba(10,10,12,.5)}
+.stat-card .k{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.stat-card .v{font-family:'Anton',sans-serif;font-size:34px;color:#fff}
+.stat-card .delta{font-size:12px;color:var(--green);margin-top:4px;font-family:'JetBrains Mono',monospace}
+
+/* bar chart */
+.bars{display:flex;align-items:flex-end;gap:8px;height:140px;margin-top:18px;padding-top:10px;border-top:1px dashed var(--line)}
+.bars div{flex:1;background:linear-gradient(180deg,var(--saffron-hot),rgba(255,69,0,.2));border-radius:4px 4px 0 0;position:relative;animation:barUp 1.2s cubic-bezier(.5,0,.1,1) backwards}
+.bars div:nth-child(1){animation-delay:.05s}.bars div:nth-child(2){animation-delay:.1s}.bars div:nth-child(3){animation-delay:.15s}.bars div:nth-child(4){animation-delay:.2s}.bars div:nth-child(5){animation-delay:.25s}.bars div:nth-child(6){animation-delay:.3s}.bars div:nth-child(7){animation-delay:.35s}.bars div:nth-child(8){animation-delay:.4s}.bars div:nth-child(9){animation-delay:.45s}.bars div:nth-child(10){animation-delay:.5s}.bars div:nth-child(11){animation-delay:.55s}.bars div:nth-child(12){animation-delay:.6s}
+@keyframes barUp{from{transform:scaleY(0);transform-origin:bottom}}
+.bars-labels{display:flex;justify-content:space-between;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted)}
+
+/* trending list */
+.trend-list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.trend-list .row{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(10,10,12,.6);border:1px solid var(--line);border-radius:12px;transition:.3s}
+.trend-list .row:hover{border-color:var(--saffron);background:rgba(255,122,26,.05)}
+.trend-list .row .l{display:flex;align-items:center;gap:14px}
+.trend-list .row .rank{font-family:'Anton',sans-serif;font-size:22px;color:var(--saffron-glow);width:30px}
+.trend-list .row .name{font-weight:600;font-size:14px}
+.trend-list .row .meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.trend-list .row .val{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green)}
+
+/* ============ WAR ROOM ============ */
+.warroom{background:linear-gradient(180deg,transparent,rgba(255,69,0,.04))}
+.war-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:30px}
+.meme{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#111;position:relative;aspect-ratio:1/1;transition:.4s;cursor:none}
+.meme:hover{transform:translateY(-6px) rotate(-.5deg);border-color:var(--saffron);box-shadow:0 20px 60px -20px rgba(255,69,0,.5)}
+.meme .meme-body{position:absolute;inset:0;display:grid;place-items:center;padding:22px;text-align:center;font-family:'Anton',sans-serif;font-size:clamp(22px,2.6vw,40px);line-height:1;letter-spacing:-.01em;text-transform:uppercase;color:#fff;text-shadow:0 2px 0 #000, 0 0 20px rgba(0,0,0,.8)}
+.meme .meme-tag{position:absolute;top:12px;left:12px;font-family:'JetBrains Mono',monospace;font-size:10px;padding:5px 10px;background:rgba(0,0,0,.6);border-radius:999px;border:1px solid rgba(255,255,255,.15);color:#fff;letter-spacing:.1em}
+.meme .meme-likes{position:absolute;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;color:#fff}
+.meme.span-3{grid-column:span 3}.meme.span-4{grid-column:span 4}.meme.span-5{grid-column:span 5}.meme.span-6{grid-column:span 6}
+@media (max-width:900px){.meme.span-3,.meme.span-4,.meme.span-5,.meme.span-6{grid-column:span 6}}
+@media (max-width:560px){.meme.span-3,.meme.span-4,.meme.span-5,.meme.span-6{grid-column:span 12}}
+.m-bg1{background:linear-gradient(135deg,#ff4500,#ffb066)}
+.m-bg2{background:linear-gradient(135deg,#1a1a1a,#3a3a3a);background-image:radial-gradient(circle at 20% 50%,rgba(255,122,26,.3),transparent 50%),linear-gradient(135deg,#1a1a1a,#3a3a3a)}
+.m-bg3{background:linear-gradient(135deg,#0d0d0f,#1a1a2e);background-image:linear-gradient(135deg,#0d0d0f,#1a1a2e),repeating-linear-gradient(45deg,rgba(255,122,26,.1) 0 2px,transparent 2px 12px)}
+.m-bg4{background:linear-gradient(135deg,#ffd166,#ff7a1a);color:#000 !important}
+.m-bg4 .meme-body{color:#000 !important;text-shadow:none !important}
+.m-bg5{background:radial-gradient(circle at 50% 50%,#ff4500,#1a0a00)}
+.m-bg6{background:linear-gradient(180deg,#000,#1a1a1a);background-image:linear-gradient(180deg,#000,#1a1a1a),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><circle cx='20' cy='20' r='1' fill='%23ff7a1a' opacity='.4'/></svg>")}
+
+.leaderboard{margin-top:60px;padding:28px;border:1px solid var(--line);border-radius:22px;background:rgba(13,13,15,.7)}
+.leaderboard h3{font-family:'Anton',sans-serif;font-size:36px;letter-spacing:.02em;margin-bottom:6px}
+.leaderboard p{color:var(--muted);font-size:13px;margin-bottom:24px}
+.lb-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:680px){.lb-list{grid-template-columns:1fr}}
+.lb-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(10,10,12,.5);transition:.3s}
+.lb-row:hover{border-color:var(--saffron);transform:translateX(4px)}
+.lb-row .pos{font-family:'Anton',sans-serif;font-size:24px;color:var(--saffron-glow);width:30px}
+.lb-row .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--saffron-hot),var(--neon));display:grid;place-items:center;color:#000;font-weight:800;font-family:'Anton',sans-serif}
+.lb-row .info{flex:1}
+.lb-row .info b{display:block;font-size:14px}
+.lb-row .info span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.lb-row .pts{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:600}
+
+/* meme generator */
+.meme-gen{margin-top:36px;padding:32px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,rgba(255,69,0,.06),rgba(13,13,15,.7));backdrop-filter:blur(10px)}
+.meme-gen h3{font-family:'Anton',sans-serif;font-size:32px;margin-bottom:6px}
+.meme-gen p{color:var(--muted);font-size:13px;margin-bottom:20px}
+.meme-gen-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:760px){.meme-gen-grid{grid-template-columns:1fr}}
+.meme-canvas{background:linear-gradient(135deg,var(--saffron-hot),var(--neon));aspect-ratio:1/1;border-radius:14px;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:24px;overflow:hidden}
+.meme-canvas::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 20% 80%,rgba(0,0,0,.3),transparent 50%)}
+.meme-canvas .mc-top,.meme-canvas .mc-bot{position:relative;font-family:'Anton',sans-serif;font-size:clamp(20px,3.6vw,38px);line-height:1;color:#000;text-transform:uppercase;letter-spacing:-.01em;text-align:center;word-break:break-word}
+.meme-canvas .mc-bot{align-self:flex-end;width:100%}
+.meme-form{display:flex;flex-direction:column;gap:14px}
+.meme-form label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase}
+.meme-form input{padding:14px 16px;background:rgba(10,10,12,.7);border:1px solid var(--line-2);border-radius:12px;color:#fff;font-family:'Outfit',sans-serif;font-size:15px;outline:none;transition:.3s}
+.meme-form input:focus{border-color:var(--saffron);background:rgba(255,122,26,.04)}
+
+/* ============ MERCH ============ */
+.merch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px}
+@media (max-width:1000px){.merch-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.merch-grid{grid-template-columns:1fr}}
+.product{border:1px solid var(--line);border-radius:18px;background:rgba(13,13,15,.5);overflow:hidden;transition:.4s;cursor:none}
+.product:hover{border-color:var(--saffron);transform:translateY(-6px)}
+.product .img{aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.product .img svg{width:60%;height:60%;transition:transform .5s}
+.product:hover .img svg{transform:scale(1.08) rotate(-2deg)}
+.product .img::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 110%,rgba(255,122,26,.3),transparent 60%)}
+.product .info{padding:18px;border-top:1px solid var(--line)}
+.product .info b{display:block;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.04em;margin-bottom:4px}
+.product .info .price{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--saffron-glow)}
+.product .info p{color:var(--muted);font-size:11px;margin-top:6px}
+.product .badge{position:absolute;top:14px;left:14px;font-family:'JetBrains Mono',monospace;font-size:10px;padding:5px 10px;background:#000;color:var(--saffron);border:1px solid var(--saffron);border-radius:999px;letter-spacing:.15em;z-index:2}
+
+/* ============ JOIN ============ */
+.join{background:radial-gradient(ellipse at bottom,rgba(255,122,26,.08),transparent 60%)}
+.join-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+@media (max-width:900px){.join-grid{grid-template-columns:1fr}}
+.join-left h2{margin-bottom:24px}
+.join-feature{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.join-feature:last-child{border-bottom:none}
+.join-feature .ic{width:42px;height:42px;border-radius:10px;background:rgba(255,122,26,.1);border:1px solid var(--line-2);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.join-feature h4{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.04em;margin-bottom:4px}
+.join-feature p{font-size:13px;color:var(--muted);line-height:1.5}
+
+.form-card{padding:32px;border:1px solid var(--line);border-radius:22px;background:rgba(13,13,15,.8);backdrop-filter:blur(10px)}
+.form-card h3{font-family:'Anton',sans-serif;font-size:28px;margin-bottom:6px}
+.form-card .desc{color:var(--muted);font-size:13px;margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media (max-width:560px){.form-row{grid-template-columns:1fr}}
+.input,.select,.textarea{width:100%;padding:14px 16px;background:rgba(10,10,12,.7);border:1px solid var(--line-2);border-radius:12px;color:#fff;font-family:'Outfit',sans-serif;font-size:14px;outline:none;transition:.3s}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--saffron);background:rgba(255,122,26,.04)}
+.textarea{resize:vertical;min-height:90px;margin-bottom:14px}
+.roles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.role{padding:10px 14px;border:1px solid var(--line-2);border-radius:999px;font-size:12px;font-family:'JetBrains Mono',monospace;letter-spacing:.05em;color:#ddd;transition:.2s;cursor:none}
+.role.active,.role:hover{background:var(--saffron-hot);color:#000;border-color:var(--saffron-hot)}
+.form-submit{width:100%;padding:16px;background:var(--saffron-hot);color:#000;border-radius:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:.3s}
+.form-submit:hover{background:var(--neon);box-shadow:0 10px 40px rgba(255,69,0,.5)}
+
+.donation-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.don-amt{padding:14px;text-align:center;border:1px solid var(--line-2);border-radius:12px;font-family:'Anton',sans-serif;font-size:22px;transition:.3s;cursor:none}
+.don-amt:hover,.don-amt.active{background:var(--saffron-hot);color:#000;border-color:var(--saffron-hot)}
+
+/* ============ CONTACT ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+.social-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.sg-link{padding:24px;border:1px solid var(--line);border-radius:18px;background:rgba(13,13,15,.6);display:flex;align-items:center;gap:16px;transition:.3s;cursor:none}
+.sg-link:hover{border-color:var(--saffron);background:rgba(255,122,26,.05);transform:translateY(-2px)}
+.sg-link .ico{width:42px;height:42px;border-radius:10px;background:rgba(255,122,26,.1);display:grid;place-items:center;font-size:20px}
+.sg-link b{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.04em;display:block}
+.sg-link span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+
+/* ============ FOOTER ============ */
+footer{padding:80px 32px 40px;border-top:1px solid var(--line);background:#050505;position:relative;z-index:2}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;max-width:1280px;margin:0 auto}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:30px}}
+.foot-grid h5{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.2em;color:var(--saffron-glow);margin-bottom:18px;text-transform:uppercase}
+.foot-grid a{display:block;font-size:13px;color:#a8a6a0;margin-bottom:10px;transition:.2s}
+.foot-grid a:hover{color:var(--saffron-glow);transform:translateX(4px)}
+.foot-brand p{font-size:13px;color:var(--muted);line-height:1.6;margin-top:14px;max-width:340px}
+.foot-bottom{max-width:1280px;margin:60px auto 0;padding-top:30px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.1em}
+.foot-disclaimer{font-family:'JetBrains Mono',monospace;font-size:11px;color:#555;text-align:center;margin-top:18px;letter-spacing:.05em}
+
+/* mega footer logo */
+.mega-logo{font-family:'Anton',sans-serif;font-size:clamp(120px,28vw,440px);line-height:.8;letter-spacing:-.04em;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 80%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:60px;user-select:none;pointer-events:none}
+
+/* chatbot */
+.chatbot-btn{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:var(--saffron-hot);color:#000;display:grid;place-items:center;font-size:24px;z-index:80;box-shadow:0 10px 40px rgba(255,69,0,.5);transition:.3s;animation:pulse 3s infinite}
+.chatbot-btn:hover{transform:scale(1.1)}
+.chatbot-panel{position:fixed;bottom:90px;right:24px;width:340px;max-width:calc(100vw - 48px);max-height:480px;background:rgba(13,13,15,.95);backdrop-filter:blur(20px);border:1px solid var(--line-2);border-radius:18px;z-index:81;display:none;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.chatbot-panel.open{display:flex;animation:slideUp .3s}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.chat-head{padding:16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.chat-head .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--saffron-hot),var(--neon));display:grid;place-items:center;font-family:'Anton',sans-serif;color:#000}
+.chat-head b{font-size:14px}
+.chat-head span{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--green);display:flex;align-items:center;gap:4px}
+.chat-head span::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%}
+.chat-body{flex:1;padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;min-height:200px}
+.chat-msg{padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5;max-width:85%}
+.chat-msg.bot{background:rgba(255,255,255,.05);align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:var(--saffron-hot);color:#000;align-self:flex-end;border-bottom-right-radius:4px;font-weight:500}
+.chat-input{padding:12px;border-top:1px solid var(--line);display:flex;gap:8px}
+.chat-input input{flex:1;padding:10px 12px;background:rgba(10,10,12,.7);border:1px solid var(--line-2);border-radius:10px;color:#fff;font-family:'Outfit',sans-serif;font-size:13px;outline:none}
+.chat-input button{padding:10px 14px;background:var(--saffron-hot);color:#000;border-radius:10px;font-weight:600;font-size:13px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.5,0,.1,1),transform .9s cubic-bezier(.5,0,.1,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* selection */
+::selection{background:var(--saffron-hot);color:#000}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:var(--saffron-hot);border-radius:8px}
+
+/* SCREENSAVER ELEMENT  */
+.scroll-hint{position:absolute;bottom:30px;left:32px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.scroll-hint .line{width:30px;height:1px;background:var(--saffron);position:relative;overflow:hidden}
+.scroll-hint .line::after{content:'';position:absolute;inset:0;background:#fff;animation:scrollLine 2s infinite}
+@keyframes scrollLine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">HJP</div>
+  <div class="loader-sub">Booting <span>·</span> Voice of the Internet <span>·</span> v2.0</div>
+</div>
+
+<!-- CURSORS -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- BG ATMOSPHERE -->
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-noise"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="logo"><div class="logo-mark"><span>H</span></div><strong>HIT&nbsp;JANTA</strong></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">Ideology</a>
+    <a href="#manifesto">Manifesto</a>
+    <a href="#dashboard">Live</a>
+    <a href="#warroom">War Room</a>
+    <a href="#merch">Merch</a>
+    <a href="#contact">Contact</a>
+    <a href="#join" class="nav-cta">Join Movement →</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="menu">☰</button>
+</nav>
+
+<!-- FLOATING SOCIAL -->
+<div class="float-social">
+  <a href="#" title="Instagram">IG</a>
+  <a href="#" title="X/Twitter">𝕏</a>
+  <a href="#" title="YouTube">YT</a>
+  <a href="#" title="Telegram">TG</a>
+  <a href="#" title="Discord">DC</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container" style="position:relative;z-index:3">
+    <div class="hero-eyebrow"><span class="pulse"></span> EST. 2025 · A FICTIONAL INTERNET MOVEMENT</div>
+    <h1 class="hero-title">
+      <span class="l1">From Memes</span>
+      <span class="l2"><span class="glitch" data-text="To Movement.">To Movement.</span></span>
+      <span class="l3">India's loudest WiFi.</span>
+    </h1>
+    <p class="hero-sub">
+      We are the <strong>HIT Janta Party</strong>. Built by youth. Powered by ideas. Funded by vibes.
+      A digital revolution where memes become policy, group chats become parliaments,
+      and the real janta finally gets the volume slider.
+    </p>
+    <div class="hero-actions">
+      <a href="#join" class="btn btn-primary">Join the Movement <span class="arrow">→</span></a>
+      <a href="#manifesto" class="btn btn-ghost">Read the Manifesto</a>
+    </div>
+
+    <div class="hero-meta">
+      <div>
+        <div class="k">Supporters</div>
+        <div class="v counter" data-target="4218394">0</div>
+      </div>
+      <div>
+        <div class="k">Memes Deployed</div>
+        <div class="v counter" data-target="89421">0</div>
+      </div>
+      <div>
+        <div class="k">Cities Active</div>
+        <div class="v counter" data-target="612">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-chips">
+    <div class="chip"><span class="dot"></span>#HJP_Wave trending in 14 states</div>
+    <div class="chip saf"><span class="dot"></span>4.2M+ supporters online</div>
+    <div class="chip"><span class="dot"></span>New manifesto drop · 3h ago</div>
+    <div class="chip red"><span class="dot"></span>CJP getting bodied on Twitter</div>
+  </div>
+
+  <div class="scroll-hint"><span>Scroll</span><span class="line"></span><span>Explore</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>VOICE OF THE INTERNET</span>
+    <span class="m-accent">POWER TO THE REAL JANTA</span>
+    <span>BUILT BY YOUTH</span>
+    <span class="m-accent">POWERED BY IDEAS</span>
+    <span>DIGITAL REVOLUTION</span>
+    <span class="m-accent">FROM MEMES TO MOVEMENT</span>
+    <!-- duplicate for seamless loop -->
+    <span>VOICE OF THE INTERNET</span>
+    <span class="m-accent">POWER TO THE REAL JANTA</span>
+    <span>BUILT BY YOUTH</span>
+    <span class="m-accent">POWERED BY IDEAS</span>
+    <span>DIGITAL REVOLUTION</span>
+    <span class="m-accent">FROM MEMES TO MOVEMENT</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <div class="section-tag">01 · The Ideology</div>
+        <h2 class="section-title">We don't<br><span class="accent">do politics.</span><br>We do <em style="font-style:normal;color:var(--saffron-glow)">protocol.</em></h2>
+        <p class="section-lead">HJP isn't left, right, or centre. It's <strong style="color:#fff">forward.</strong> A youth-first, tech-first, transparency-default operating system for India — open-sourced and ratified by the group chat.</p>
+        <a href="#manifesto" class="btn btn-ghost">See How We Run India →</a>
+      </div>
+      <div class="about-points reveal">
+        <div class="pt"><div class="num">01 · YOUTH-DRIVEN</div><h4>Gen-Z in the room</h4><p>Average HJP leader age: 24. The decisions hit different.</p></div>
+        <div class="pt"><div class="num">02 · TECH-FIRST</div><h4>India runs on stack</h4><p>UPI was just the beginning. Every ministry, on an API.</p></div>
+        <div class="pt"><div class="num">03 · TRANSPARENT</div><h4>Public ledger by default</h4><p>Every rupee tracked. Every file on chain. Govt = open source.</p></div>
+        <div class="pt"><div class="num">04 · INNOVATION</div><h4>From jugaad to gigaad</h4><p>National R&D doubled. Patents in days, not decades.</p></div>
+        <div class="pt"><div class="num">05 · CLIMATE</div><h4>Clean water, clean air</h4><p>Every river auditable. Every panchayat solar-powered.</p></div>
+        <div class="pt"><div class="num">06 · STARTUPS</div><h4>Job creators &gt; job seekers</h4><p>10L mentors. Zero-cost registration. India = founder country.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">02 · The Manifesto · v2.0</div>
+      <h2 class="section-title">24 patches.<br>One <span class="accent">upgraded</span> India.</h2>
+      <p class="section-lead">If HJP forms government, here's what ships in the first release. No focus groups. No file shuffling. Built in public.</p>
+    </div>
+
+    <div class="manifesto-grid" id="manifestoGrid">
+      <!-- generated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="dash" id="dashboard">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">03 · Live Dashboard · <span style="color:var(--red)">● REC</span></div>
+      <h2 class="section-title">The movement,<br><span class="accent">in real time.</span></h2>
+      <p class="section-lead">Every supporter. Every meme. Every city lighting up. The HJP heatmap is on, and the cockroaches are panicking.</p>
+    </div>
+
+    <div class="dash-grid">
+      <!-- LEFT: India + bars -->
+      <div class="dash-card reveal">
+        <div class="label">National Heatmap · <span class="live">LIVE</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px">
+          <div>
+            <div class="big counter" data-target="4218394">0</div>
+            <div class="sub">Verified supporters · <span style="color:var(--green)">+1,284 / hr</span></div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.2em">PEAK CITY</div>
+            <div style="font-family:'Anton',sans-serif;font-size:28px;color:var(--saffron-glow)">BENGALURU</div>
+          </div>
+        </div>
+
+        <!-- India map -->
+        <div class="india-map">
+          <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+            <!-- simplified India silhouette -->
+            <path d="M150 60 L185 50 L215 55 L245 50 L275 65 L295 80 L310 100 L320 130 L335 155 L340 185 L320 210 L300 215 L290 235 L295 260 L280 285 L260 305 L235 320 L210 335 L185 350 L165 345 L150 325 L130 310 L115 285 L100 260 L90 235 L85 210 L90 185 L100 165 L115 140 L130 115 L140 90 Z"
+              fill="none" stroke="rgba(255,122,26,.3)" stroke-width="1.5"/>
+            <path d="M150 60 L185 50 L215 55 L245 50 L275 65 L295 80 L310 100 L320 130 L335 155 L340 185 L320 210 L300 215 L290 235 L295 260 L280 285 L260 305 L235 320 L210 335 L185 350 L165 345 L150 325 L130 310 L115 285 L100 260 L90 235 L85 210 L90 185 L100 165 L115 140 L130 115 L140 90 Z"
+              fill="rgba(255,122,26,.04)"/>
+            <!-- city dots -->
+            <circle class="map-dot" cx="155" cy="120" r="4"/><!-- Delhi -->
+            <circle class="map-dot" cx="135" cy="220" r="5"/><!-- Mumbai -->
+            <circle class="map-dot" cx="175" cy="290" r="6"/><!-- Bangalore -->
+            <circle class="map-dot" cx="210" cy="295" r="4"/><!-- Chennai -->
+            <circle class="map-dot" cx="225" cy="225" r="4"/><!-- Hyderabad -->
+            <circle class="map-dot" cx="265" cy="195" r="3"/><!-- Kolkata -->
+            <circle class="map-dot" cx="180" cy="170" r="3"/><!-- Indore -->
+            <circle class="map-dot" cx="195" cy="200" r="3"/><!-- Nagpur -->
+            <circle class="map-dot" cx="115" cy="195" r="3"/><!-- Ahmedabad -->
+            <circle class="map-dot" cx="160" cy="245" r="3"/><!-- Pune -->
+            <circle class="map-dot" cx="190" cy="135" r="3"/><!-- Lucknow -->
+            <circle class="map-dot" cx="155" cy="155" r="3"/><!-- Jaipur -->
+            <circle class="map-dot" cx="230" cy="160" r="3"/><!-- Patna -->
+            <circle class="map-dot" cx="160" cy="320" r="3"/><!-- Kochi -->
+            <circle class="map-dot" cx="200" cy="270" r="3"/><!-- ? -->
+            <!-- labels -->
+            <text x="158" y="115" fill="#fff" font-size="8" font-family="JetBrains Mono">DEL</text>
+            <text x="115" y="218" fill="#fff" font-size="8" font-family="JetBrains Mono">BOM</text>
+            <text x="180" y="288" fill="var(--saffron-glow)" font-size="9" font-weight="bold" font-family="JetBrains Mono">BLR★</text>
+            <text x="213" y="293" fill="#fff" font-size="8" font-family="JetBrains Mono">MAA</text>
+            <text x="228" y="223" fill="#fff" font-size="8" font-family="JetBrains Mono">HYD</text>
+            <text x="268" y="193" fill="#fff" font-size="8" font-family="JetBrains Mono">CCU</text>
+          </svg>
+        </div>
+
+        <div class="label" style="margin-top:30px">7-Day Meme Engagement</div>
+        <div class="bars">
+          <div style="height:30%"></div>
+          <div style="height:48%"></div>
+          <div style="height:40%"></div>
+          <div style="height:62%"></div>
+          <div style="height:55%"></div>
+          <div style="height:74%"></div>
+          <div style="height:68%"></div>
+          <div style="height:85%"></div>
+          <div style="height:72%"></div>
+          <div style="height:92%"></div>
+          <div style="height:78%"></div>
+          <div style="height:100%"></div>
+        </div>
+        <div class="bars-labels"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div>
+      </div>
+
+      <!-- RIGHT column -->
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div class="dash-card reveal">
+          <div class="label">Trending States</div>
+          <div class="trend-list">
+            <div class="row"><div class="l"><span class="rank">01</span><div><div class="name">Karnataka</div><div class="meta">#HJP_Wave · #1 trending</div></div></div><div class="val">▲ 8.2%</div></div>
+            <div class="row"><div class="l"><span class="rank">02</span><div><div class="name">Maharashtra</div><div class="meta">#MumbaiMovement</div></div></div><div class="val">▲ 6.4%</div></div>
+            <div class="row"><div class="l"><span class="rank">03</span><div><div class="name">Tamil Nadu</div><div class="meta">#ChennaiCrew</div></div></div><div class="val">▲ 5.1%</div></div>
+            <div class="row"><div class="l"><span class="rank">04</span><div><div class="name">Delhi NCR</div><div class="meta">#CapitalSqaud</div></div></div><div class="val">▲ 4.7%</div></div>
+            <div class="row"><div class="l"><span class="rank">05</span><div><div class="name">Telangana</div><div class="meta">#HydHive</div></div></div><div class="val">▲ 3.9%</div></div>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="dash-card reveal" style="padding:22px"><div class="label">Reels Views</div><div class="big counter" data-target="218400000" style="font-size:42px">0</div><div class="delta">▲ +12.4% this week</div></div>
+          <div class="dash-card reveal" style="padding:22px"><div class="label">Active Now</div><div class="big counter" data-target="124820" style="font-size:42px">0</div><div class="delta">● 89,431 mobile</div></div>
+          <div class="dash-card reveal" style="padding:22px"><div class="label">Hashtag Score</div><div class="big" style="font-size:42px;color:var(--saffron-glow)">9.4<span style="font-size:24px;color:var(--muted)">/10</span></div><div class="delta">▲ trending top globally</div></div>
+          <div class="dash-card reveal" style="padding:22px"><div class="label">CJP Defeats</div><div class="big counter" data-target="847" style="font-size:42px">0</div><div class="delta" style="color:var(--red)">cockroaches stomped</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAR ROOM -->
+<section class="warroom" id="warroom">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">04 · Social Media War Room</div>
+      <h2 class="section-title">The <span class="accent">meme economy</span><br>is ours now.</h2>
+      <p class="section-lead">Featured drops from the front lines. Cockroach Janta Party can't catch a break. New ammo deployed every hour, hand-rolled by the community.</p>
+    </div>
+
+    <!-- meme grid -->
+    <div class="war-grid">
+      <div class="meme m-bg1 span-4 reveal">
+        <div class="meme-tag">#01 · VIRAL</div>
+        <div class="meme-body">When CJP says they<br>understand WiFi</div>
+        <div class="meme-likes"><span>❤ 412K</span><span>↻ 89.2K</span></div>
+      </div>
+      <div class="meme m-bg2 span-4 reveal">
+        <div class="meme-tag">#02 · TRENDING</div>
+        <div class="meme-body">Aage badhna hai?<br>Toh internet pe<br>vote daal</div>
+        <div class="meme-likes"><span>❤ 218K</span><span>↻ 44.7K</span></div>
+      </div>
+      <div class="meme m-bg4 span-4 reveal">
+        <div class="meme-tag">#03 · HOT</div>
+        <div class="meme-body">Built in a<br>group chat.<br>Run on a stack.</div>
+        <div class="meme-likes"><span>❤ 384K</span><span>↻ 62.1K</span></div>
+      </div>
+
+      <div class="meme m-bg3 span-3 reveal">
+        <div class="meme-tag">#04</div>
+        <div class="meme-body">Cockroach<br>spotted ↓</div>
+        <div class="meme-likes"><span>❤ 102K</span><span>↻ 18K</span></div>
+      </div>
+      <div class="meme m-bg5 span-6 reveal">
+        <div class="meme-tag">#05 · CAMPAIGN</div>
+        <div class="meme-body" style="font-size:clamp(28px,3.4vw,52px)">DEFEAT THE<br>COCKROACH<br>JANTA PARTY.</div>
+        <div class="meme-likes"><span>❤ 892K</span><span>↻ 124K</span></div>
+      </div>
+      <div class="meme m-bg6 span-3 reveal">
+        <div class="meme-tag">#06</div>
+        <div class="meme-body">UPI =<br>Best policy<br>ever shipped</div>
+        <div class="meme-likes"><span>❤ 76K</span><span>↻ 12K</span></div>
+      </div>
+    </div>
+
+    <!-- Hashtags pill row -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:40px" class="reveal">
+      <span class="role active">#HJP_Wave</span>
+      <span class="role">#FromMemesToMovement</span>
+      <span class="role">#VoiceOfTheInternet</span>
+      <span class="role">#DefeatCJP</span>
+      <span class="role">#DigitalJanta</span>
+      <span class="role">#YouthIndia</span>
+      <span class="role">#PolicyPatch</span>
+      <span class="role">#GroupChatGovernance</span>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="leaderboard reveal">
+      <h3>Top Soldiers This Week</h3>
+      <p>Most viral supporters. Hall of fame. Free swag incoming.</p>
+      <div class="lb-list">
+        <div class="lb-row"><span class="pos">01</span><div class="avatar">A</div><div class="info"><b>aarav.codes</b><span>Bengaluru · 142 memes</span></div><span class="pts">12,840 pts</span></div>
+        <div class="lb-row"><span class="pos">02</span><div class="avatar">P</div><div class="info"><b>priya.exe</b><span>Mumbai · 118 memes</span></div><span class="pts">10,920 pts</span></div>
+        <div class="lb-row"><span class="pos">03</span><div class="avatar">R</div><div class="info"><b>rohan_404</b><span>Delhi · 96 memes</span></div><span class="pts">9,310 pts</span></div>
+        <div class="lb-row"><span class="pos">04</span><div class="avatar">N</div><div class="info"><b>nehaa.eth</b><span>Hyderabad · 84 memes</span></div><span class="pts">8,200 pts</span></div>
+        <div class="lb-row"><span class="pos">05</span><div class="avatar">K</div><div class="info"><b>karthik.dev</b><span>Chennai · 79 memes</span></div><span class="pts">7,640 pts</span></div>
+        <div class="lb-row"><span class="pos">06</span><div class="avatar">M</div><div class="info"><b>meera.builds</b><span>Pune · 72 memes</span></div><span class="pts">6,980 pts</span></div>
+      </div>
+    </div>
+
+    <!-- Meme generator -->
+    <div class="meme-gen reveal">
+      <h3>Make Your Own Meme</h3>
+      <p>Two lines. One drop. Total chaos. Type below and watch the canvas update live.</p>
+      <div class="meme-gen-grid">
+        <div class="meme-canvas">
+          <div class="mc-top" id="memeTop">YOUR TOP TEXT</div>
+          <div style="text-align:center;position:relative;font-family:'Anton',sans-serif;color:#000;font-size:clamp(40px,7vw,90px);line-height:1">HJP</div>
+          <div class="mc-bot" id="memeBot">YOUR BOTTOM TEXT</div>
+        </div>
+        <div class="meme-form">
+          <label>Top Line</label>
+          <input id="memeTopIn" maxlength="40" placeholder="When CJP tries to code…" />
+          <label>Bottom Line</label>
+          <input id="memeBotIn" maxlength="40" placeholder="…and Stack Overflow says no" />
+          <button class="form-submit" id="memeBtn">Drop the Meme 🔥</button>
+          <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.1em">Tip: Caps lock = automatic virality.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MERCH -->
+<section id="merch">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">05 · Official Merch Store</div>
+      <h2 class="section-title">Wear the<br><span class="accent">movement.</span></h2>
+      <p class="section-lead">Limited drops. Made in India. Profit goes back into the campaign and free internet for villages.</p>
+    </div>
+
+    <div class="merch-grid">
+
+      <div class="product reveal">
+        <div class="img" style="background:linear-gradient(135deg,#1a1a1a,#3a3a3a)">
+          <span class="badge">NEW</span>
+          <svg viewBox="0 0 200 200">
+            <!-- hoodie -->
+            <path d="M50 70 L70 50 L80 60 Q100 75 120 60 L130 50 L150 70 L165 100 L155 110 L150 105 L150 175 L50 175 L50 105 L45 110 L35 100 Z" fill="#0a0a0a" stroke="var(--saffron-hot)" stroke-width="2"/>
+            <path d="M80 60 Q100 90 120 60 L120 95 L80 95 Z" fill="#1a1a1a" stroke="var(--saffron-hot)" stroke-width="1.5"/>
+            <text x="100" y="140" text-anchor="middle" fill="var(--saffron-hot)" font-family="Anton" font-size="22" font-weight="900">HJP</text>
+          </svg>
+        </div>
+        <div class="info"><b>The Movement Hoodie</b><div class="price">₹ 1,499</div><p>320 GSM · oversized · saffron embroidery</p></div>
+      </div>
+
+      <div class="product reveal">
+        <div class="img" style="background:linear-gradient(135deg,#3a1a00,#ff7a1a)">
+          <span class="badge">HOT</span>
+          <svg viewBox="0 0 200 200">
+            <!-- cap -->
+            <path d="M30 130 L40 110 Q100 70 160 110 L170 130 L155 140 L45 140 Z" fill="#1a1a1a" stroke="#fff" stroke-width="2"/>
+            <path d="M30 130 L170 130 L172 145 L28 145 Z" fill="#0a0a0a"/>
+            <text x="100" y="120" text-anchor="middle" fill="#fff" font-family="Anton" font-size="20" font-weight="900">HJP</text>
+          </svg>
+        </div>
+        <div class="info"><b>Saffron Trucker Cap</b><div class="price">₹ 699</div><p>Adjustable strap · embroidered patch</p></div>
+      </div>
+
+      <div class="product reveal">
+        <div class="img" style="background:linear-gradient(135deg,#0d0d0f,#1a1a2e)">
+          <svg viewBox="0 0 200 200">
+            <!-- tshirt -->
+            <path d="M55 60 L75 45 L85 60 Q100 75 115 60 L125 45 L145 60 L160 80 L150 90 L140 80 L140 175 L60 175 L60 80 L50 90 L40 80 Z" fill="#fff" stroke="#888" stroke-width="1.5"/>
+            <text x="100" y="120" text-anchor="middle" fill="var(--saffron-hot)" font-family="Anton" font-size="22" font-weight="900">FROM</text>
+            <text x="100" y="142" text-anchor="middle" fill="#000" font-family="Anton" font-size="14">MEMES TO</text>
+            <text x="100" y="160" text-anchor="middle" fill="var(--saffron-hot)" font-family="Anton" font-size="18" font-weight="900">MOVEMENT</text>
+          </svg>
+        </div>
+        <div class="info"><b>Manifesto Tee · White</b><div class="price">₹ 799</div><p>240 GSM · cotton · unisex fit</p></div>
+      </div>
+
+      <div class="product reveal">
+        <div class="img" style="background:linear-gradient(135deg,#ffd166,#ff4500)">
+          <span class="badge">LIMITED</span>
+          <svg viewBox="0 0 200 200">
+            <!-- sticker pack -->
+            <circle cx="65" cy="75" r="32" fill="#0a0a0a" stroke="#fff" stroke-width="2"/>
+            <text x="65" y="82" text-anchor="middle" fill="var(--saffron-hot)" font-family="Anton" font-size="22">HJP</text>
+            <rect x="105" y="50" width="60" height="50" rx="8" fill="#fff" stroke="#000" stroke-width="2" transform="rotate(8 135 75)"/>
+            <text x="135" y="83" text-anchor="middle" fill="#000" font-family="Anton" font-size="16" transform="rotate(8 135 75)">VOTE NET</text>
+            <path d="M50 130 L100 120 L150 130 L145 165 L55 165 Z" fill="#0a0a0a" stroke="#fff" stroke-width="2"/>
+            <text x="100" y="155" text-anchor="middle" fill="#fff" font-family="Anton" font-size="20">JANTA</text>
+          </svg>
+        </div>
+        <div class="info"><b>Sticker Pack (12)</b><div class="price">₹ 299</div><p>Holographic · weatherproof · laptop-ready</p></div>
+      </div>
+
+      <div class="product reveal">
+        <div class="img" style="background:linear-gradient(135deg,#1a1a1a,#0a0a0a)">
+          <svg viewBox="0 0 200 200">
+            <!-- poster -->
+            <rect x="50" y="30" width="100" height="140" fill="#fff" stroke="var(--saffron-hot)" stroke-width="3"/>
+            <text x="100" y="80" text-anchor="middle" fill="#000" font-family="Anton" font-size="28" font-weight="900">VOICE</text>
+            <text x="100" y="105" text-anchor="middle" fill="#000" font-family="Anton" font-size="28" font-weight="900">OF THE</text>
+            <text x="100" y="135" text-anchor="middle" fill="var(--saffron-hot)" font-family="Anton" font-size="32" font-weight="900">JANTA</text>
+            <text x="100" y="158" text-anchor="middle" fill="#000" font-family="JetBrains Mono" font-size="6">HJP · 2026</text>
+          </svg>
+        </div>
+        <div class="info"><b>Campaign Poster · A2</b><div class="price">₹ 399</div><p>Matte finish · museum print</p></div>
+      </div>
+
+      <div class="product reveal">
+        <div class="img" style="background:linear-gradient(135deg,#3a3a3a,#0a0a0a)">
+          <svg viewBox="0 0 200 200">
+            <!-- tee black -->
+            <path d="M55 60 L75 45 L85 60 Q100 75 115 60 L125 45 L145 60 L160 80 L150 90 L140 80 L140 175 L60 175 L60 80 L50 90 L40 80 Z" fill="#0a0a0a" stroke="#fff" stroke-width="1.5"/>
+            <text x="100" y="125" text-anchor="middle" fill="var(--neon)" font-family="Anton" font-size="28" font-weight="900">HJP</text>
+            <text x="100" y="148" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="8">v2.0 · WIFI POLITICS</text>
+          </svg>
+        </div>
+        <div class="info"><b>Glitch Tee · Black</b><div class="price">₹ 899</div><p>Reactive print · glows under UV</p></div>
+      </div>
+
+      <div class="product reveal">
+        <div class="img" style="background:linear-gradient(135deg,#ff7a1a,#ffd166)">
+          <span class="badge">DROP 2</span>
+          <svg viewBox="0 0 200 200">
+            <!-- tote -->
+            <rect x="55" y="80" width="90" height="100" fill="#0a0a0a" stroke="#fff" stroke-width="2"/>
+            <path d="M65 80 Q65 50 100 50 Q135 50 135 80" fill="none" stroke="#fff" stroke-width="3"/>
+            <text x="100" y="135" text-anchor="middle" fill="var(--saffron-hot)" font-family="Anton" font-size="22">JANTA</text>
+            <text x="100" y="155" text-anchor="middle" fill="#fff" font-family="Anton" font-size="14">CARRY</text>
+          </svg>
+        </div>
+        <div class="info"><b>Janta Tote Bag</b><div class="price">₹ 499</div><p>12oz canvas · book-friendly</p></div>
+      </div>
+
+      <div class="product reveal">
+        <div class="img" style="background:linear-gradient(135deg,#2a0a00,#ff4500)">
+          <svg viewBox="0 0 200 200">
+            <!-- mug -->
+            <path d="M60 60 L60 165 Q60 175 70 175 L130 175 Q140 175 140 165 L140 60 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+            <path d="M140 80 Q165 80 165 110 Q165 140 140 140" fill="none" stroke="#fff" stroke-width="6"/>
+            <text x="100" y="118" text-anchor="middle" fill="var(--saffron-hot)" font-family="Anton" font-size="26" font-weight="900">HJP</text>
+            <text x="100" y="140" text-anchor="middle" fill="#000" font-family="JetBrains Mono" font-size="6">DAILY DOSE</text>
+          </svg>
+        </div>
+        <div class="info"><b>Morning Janta Mug</b><div class="price">₹ 449</div><p>350ml · ceramic · dishwasher safe</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <div class="container">
+    <div class="join-grid">
+      <div class="join-left reveal">
+        <div class="section-tag">06 · Enlist</div>
+        <h2 class="section-title">Pick your<br><span class="accent">role.</span><br>Ship the future.</h2>
+        <p class="section-lead">There's no membership card. There's a Telegram link, a few duties, and a really weird group chat. Welcome home.</p>
+
+        <div class="join-feature"><div class="ic">🪪</div><div><h4>Verified Supporter</h4><p>Get the badge. Be counted. Vote in HJP polls and ship suggestions.</p></div></div>
+        <div class="join-feature"><div class="ic">🛠️</div><div><h4>On-Ground Volunteer</h4><p>Run booth setups, college campaigns, weekend door-knocks in your city.</p></div></div>
+        <div class="join-feature"><div class="ic">📱</div><div><h4>Social Ambassador</h4><p>Be the meme machine. Free swag, leaderboard, monthly creator grants.</p></div></div>
+        <div class="join-feature"><div class="ic">💸</div><div><h4>Donor / Backer</h4><p>Transparency-ledger backed. Every rupee logged, every spend public.</p></div></div>
+      </div>
+
+      <div class="form-card reveal">
+        <h3>Sign up · it's 90 seconds</h3>
+        <p class="desc">Pick a role, drop your handle, we'll do the rest.</p>
+
+        <div class="roles" id="roles">
+          <div class="role active" data-r="supporter">SUPPORTER</div>
+          <div class="role" data-r="volunteer">VOLUNTEER</div>
+          <div class="role" data-r="ambassador">AMBASSADOR</div>
+          <div class="role" data-r="donor">DONOR</div>
+        </div>
+
+        <div class="form-row">
+          <input class="input" placeholder="Full name" />
+          <input class="input" placeholder="City" />
+        </div>
+        <div class="form-row">
+          <input class="input" type="email" placeholder="Email" />
+          <input class="input" placeholder="Phone (optional)" />
+        </div>
+        <div class="form-row">
+          <input class="input" placeholder="Instagram / X handle" />
+          <select class="select">
+            <option>Age: 18–22</option><option>23–28</option><option>29–34</option><option>35+</option>
+          </select>
+        </div>
+        <textarea class="textarea" placeholder="Why are you joining HJP? (one line, be funny)"></textarea>
+
+        <div id="donorBlock" style="display:none">
+          <label style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase">Pick a backing amount</label>
+          <div class="donation-row">
+            <div class="don-amt">₹100</div>
+            <div class="don-amt active">₹500</div>
+            <div class="don-amt">₹2K</div>
+            <div class="don-amt">₹10K</div>
+          </div>
+        </div>
+
+        <button class="form-submit" id="submitBtn">Submit · You're In</button>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.1em;text-align:center;margin-top:14px">By submitting you confirm you're a vibe. <span style="color:var(--saffron-glow)">No spam, ever.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">07 · Reach Out</div>
+      <h2 class="section-title">Slide into<br>our <span class="accent">DMs.</span></h2>
+      <p class="section-lead">We reply faster than your government. Pick a channel — the group chat is always live.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="social-grid">
+          <a href="#" class="sg-link"><div class="ico">📷</div><div><b>Instagram</b><span>@hjp.official · 1.2M</span></div></a>
+          <a href="#" class="sg-link"><div class="ico">𝕏</div><div><b>X / Twitter</b><span>@HJP_India · 840K</span></div></a>
+          <a href="#" class="sg-link"><div class="ico">▶</div><div><b>YouTube</b><span>HJP Movement · 612K</span></div></a>
+          <a href="#" class="sg-link"><div class="ico">✈</div><div><b>Telegram</b><span>Join channel · 480K</span></div></a>
+          <a href="#" class="sg-link"><div class="ico">💬</div><div><b>Discord</b><span>HJP Citadel · 92K online</span></div></a>
+          <a href="#" class="sg-link"><div class="ico">🎵</div><div><b>TikTok / Reels</b><span>@hjp_clips · 2.1M</span></div></a>
+        </div>
+      </div>
+      <div class="form-card reveal">
+        <h3>Drop us a note</h3>
+        <p class="desc">Press, partnerships, podcasts, propaganda — we read it all.</p>
+        <div class="form-row"><input class="input" placeholder="Your name"/><input class="input" type="email" placeholder="Email"/></div>
+        <input class="input" placeholder="Subject" style="margin-bottom:12px"/>
+        <textarea class="textarea" placeholder="Say something interesting..."></textarea>
+        <button class="form-submit">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="#home" class="logo"><div class="logo-mark"><span>H</span></div><strong>HIT&nbsp;JANTA&nbsp;PARTY</strong></a>
+      <p>The internet's political party. From memes to movement. Voice of the real janta. Built by youth, powered by ideas, funded by vibes.</p>
+    </div>
+    <div>
+      <h5>Movement</h5>
+      <a href="#about">Ideology</a>
+      <a href="#manifesto">Manifesto</a>
+      <a href="#dashboard">Live Dashboard</a>
+      <a href="#warroom">War Room</a>
+    </div>
+    <div>
+      <h5>Get Involved</h5>
+      <a href="#join">Become Supporter</a>
+      <a href="#join">Volunteer</a>
+      <a href="#join">Ambassador Program</a>
+      <a href="#merch">Merch Store</a>
+    </div>
+    <div>
+      <h5>Connect</h5>
+      <a href="#contact">Contact</a>
+      <a href="#">Press Kit</a>
+      <a href="#">Discord</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+
+  <div class="mega-logo">HJP</div>
+
+  <div class="foot-bottom">
+    <div>© 2026 HIT JANTA PARTY · ALL VIBES RESERVED</div>
+    <div>v2.0 · BUILD #4218 · DEPLOYED FROM A GROUP CHAT</div>
+  </div>
+  <div class="foot-disclaimer">⚠ This is a fictional, satirical website. HJP is not a real political party. No actual humans were elected in the making of this site.</div>
+</footer>
+
+<!-- CHATBOT -->
+<button class="chatbot-btn" id="chatBtn" aria-label="open chat">💬</button>
+<div class="chatbot-panel" id="chatPanel">
+  <div class="chat-head">
+    <div class="av">H</div>
+    <div style="flex:1"><b>Janta-Bot</b><br><span>Online · always</span></div>
+    <button id="chatClose" style="font-size:20px">×</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">Welcome to HJP 👋 I'm Janta-Bot, the official assistant. Try asking me: <em>"What's your manifesto?"</em>, <em>"How do I join?"</em>, or <em>"Where's the meme generator?"</em></div>
+  </div>
+  <div class="chat-input">
+    <input id="chatInput" placeholder="Type a question..." />
+    <button id="chatSend">→</button>
+  </div>
+</div>
+
+<script>
+/* ============ LOADER ============ */
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loader').classList.add('gone'),1800);
+});
+
+/* ============ NAV ============ */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30));
+const navToggle=document.getElementById('navToggle');
+const navLinks=document.getElementById('navLinks');
+navToggle.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+/* ============ CUSTOM CURSOR ============ */
+const dot=document.querySelector('.cursor-dot');
+const ring=document.querySelector('.cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});
+function follow(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(follow)}follow();
+document.querySelectorAll('a,button,.role,.don-amt,.pt,.m-card,.meme,.product,.lb-row,.sg-link,.input,.select,.textarea').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
+});
+
+/* ============ MANIFESTO ============ */
+const manifesto=[
+  {ico:'🚀',h:'Free Startup Mentorship',p:'Every district gets a public mentor network. Free pitch reviews, weekly office hours, founder peer circles.',t:'INNOVATION'},
+  {ico:'📜',h:'Patents in 30 Days',p:'Fast-track approval system. AI-assisted novelty checks. Indian inventors get global IP, faster than anyone.',t:'R&D'},
+  {ico:'💧',h:'IoT Water Grids',p:'Smart sensors on every reservoir, pipeline, and panchayat tank. Real-time, public, leak-proof.',t:'CLIMATE'},
+  {ico:'🌾',h:'AI for Agriculture',p:'Computer-vision crop health. Soil-DNA reports for free. Mandi prices, predicted, delivered to your phone.',t:'AGRI'},
+  {ico:'🔬',h:'Student Research Funds',p:'Direct micro-grants for undergrads. Real labs, real publications, no permission letters.',t:'EDUCATION'},
+  {ico:'🔍',h:'Digital Transparency',p:'Every tender, every spend, on a public dashboard. Corruption = code review.',t:'GOVERNANCE'},
+  {ico:'🧠',h:'Skills > Rote',p:'NEP rebooted. Project-based grading. Build something real to pass class 12. Boards, retired.',t:'EDUCATION'},
+  {ico:'🩺',h:'Affordable Healthtech',p:'₹99 telemedicine, free preventive AI scans, every PHC a smart clinic.',t:'HEALTH'},
+  {ico:'🚇',h:'Better Public Transit',p:'Metro/bus integration. One pass, one app, all cities. Last-mile EV pools.',t:'INFRA'},
+  {ico:'🏞️',h:'Clean Rivers Mission',p:'Sensor-audited rivers. Daily public scoreboard. Polluters fined automatically.',t:'CLIMATE'},
+  {ico:'☀️',h:'Climate-Tech Capital',p:'10% of capex to solar, storage, and green hydrogen. India = climate exporter.',t:'CLIMATE'},
+  {ico:'📲',h:'Govt-as-App',p:'Driving license, ration, certs — all in one super-app. SLA-bound delivery.',t:'GOVERNANCE'},
+  {ico:'🧑‍💻',h:'Startup-Led Jobs',p:'10 lakh founders by 2030. Zero-cost registration. State-backed seed insurance.',t:'JOBS'},
+  {ico:'🏭',h:'Make-in-India 2.0',p:'Component-level manufacturing, not just assembly. Special tooling SEZs.',t:'INDUSTRY'},
+  {ico:'📡',h:'Digital Literacy: Villages',p:'Every gram panchayat: free terminals, multilingual UX, weekly digi-trainers.',t:'EDUCATION'},
+  {ico:'🌱',h:'Smart Villages',p:'Solar + IoT + WiFi mesh + cold storage. Villages, the new tech parks.',t:'INFRA'},
+  {ico:'🔐',h:'Cyber-Aware Janta',p:'School-level cyber hygiene. National scam alert system. Every citizen, hardened.',t:'SAFETY'},
+  {ico:'🧪',h:'Innovator Stipends',p:'Stipend + lab access + IP help for under-25 inventors. Hardware-first India.',t:'R&D'},
+  {ico:'🤖',h:'AI + Robotics in Schools',p:'Mandatory from Class 6. Open-source curriculum. Free Raspberry Pi kits.',t:'EDUCATION'},
+  {ico:'♻️',h:'Smart Waste Systems',p:'Waste-to-energy at city scale. Mandatory segregation, gamified for citizens.',t:'CLIMATE'},
+  {ico:'🧬',h:'National Innovation Labs',p:'One world-class deep-tech lab per state. Open to startups, students, citizens.',t:'R&D'},
+  {ico:'🌐',h:'Internet, Everywhere',p:'1 Gbps fiber to every panchayat by 2030. Affordable. Always-on. Constitutional.',t:'INFRA'},
+  {ico:'🧘',h:'Mental Health: Youth',p:'Free therapy access for under-25. Anonymous helpline. Schools, mandatory counsellors.',t:'HEALTH'},
+  {ico:'🏢',h:'1-Click Business Reg',p:'Register a Pvt Ltd in 5 minutes from a phone. PAN/TAN/GST/incorporation — bundled.',t:'JOBS'}
+];
+const mg=document.getElementById('manifestoGrid');
+manifesto.forEach((m,i)=>{
+  const el=document.createElement('div');
+  el.className='m-card reveal';
+  el.innerHTML=`<span class="num">${String(i+1).padStart(2,'0')}/24</span><div class="ico">${m.ico}</div><div><h3>${m.h}</h3><p>${m.p}</p></div><div class="tag">// ${m.t}</div>`;
+  el.addEventListener('mousemove',e=>{
+    const r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    el.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+  mg.appendChild(el);
+});
+
+/* ============ COUNTERS ============ */
+function animateCounter(el){
+  const target=parseInt(el.dataset.target);
+  const dur=2200;const t0=performance.now();
+  function tick(t){
+    const p=Math.min((t-t0)/dur,1);
+    const eased=1-Math.pow(1-p,3);
+    el.textContent=Math.floor(target*eased).toLocaleString('en-IN');
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ============ REVEAL + COUNTER OBSERVER ============ */
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.counter').forEach(c=>{
+        if(!c.dataset.done){c.dataset.done='1';animateCounter(c)}
+      });
+      if(e.target.classList.contains('counter') && !e.target.dataset.done){
+        e.target.dataset.done='1';animateCounter(e.target);
+      }
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.counter').forEach(el=>io.observe(el));
+
+/* live counter ticking */
+setInterval(()=>{
+  const supporters=document.querySelectorAll('[data-target="4218394"]');
+  supporters.forEach(s=>{
+    if(s.dataset.done){
+      const cur=parseInt(s.textContent.replace(/,/g,''))||0;
+      s.textContent=(cur+Math.floor(Math.random()*4+1)).toLocaleString('en-IN');
+    }
+  });
+},2500);
+
+/* ============ MEME GEN ============ */
+const memeTop=document.getElementById('memeTop'),memeBot=document.getElementById('memeBot');
+const memeTopIn=document.getElementById('memeTopIn'),memeBotIn=document.getElementById('memeBotIn');
+memeTopIn.addEventListener('input',()=>memeTop.textContent=memeTopIn.value.toUpperCase()||'YOUR TOP TEXT');
+memeBotIn.addEventListener('input',()=>memeBot.textContent=memeBotIn.value.toUpperCase()||'YOUR BOTTOM TEXT');
+document.getElementById('memeBtn').addEventListener('click',()=>{
+  const c=document.querySelector('.meme-canvas');
+  c.animate([{transform:'scale(1)'},{transform:'scale(.96) rotate(-2deg)'},{transform:'scale(1)'}],{duration:400});
+  alert('🔥 Meme dropped to the war room queue! +50 points to your supporter score.');
+});
+
+/* ============ ROLES ============ */
+document.querySelectorAll('.role[data-r]').forEach(r=>{
+  r.addEventListener('click',()=>{
+    document.querySelectorAll('.role[data-r]').forEach(x=>x.classList.remove('active'));
+    r.classList.add('active');
+    document.getElementById('donorBlock').style.display = r.dataset.r==='donor'?'block':'none';
+  });
+});
+document.querySelectorAll('.don-amt').forEach(d=>{
+  d.addEventListener('click',()=>{
+    document.querySelectorAll('.don-amt').forEach(x=>x.classList.remove('active'));
+    d.classList.add('active');
+  });
+});
+document.getElementById('submitBtn').addEventListener('click',(e)=>{
+  e.preventDefault();
+  const btn=e.currentTarget;const orig=btn.textContent;
+  btn.textContent='✓ You\'re In · Welcome to HJP';
+  btn.style.background='var(--green)';
+  setTimeout(()=>{btn.textContent=orig;btn.style.background='';},2800);
+});
+
+/* ============ CHATBOT ============ */
+const chatBtn=document.getElementById('chatBtn'),chatPanel=document.getElementById('chatPanel');
+const chatClose=document.getElementById('chatClose'),chatBody=document.getElementById('chatBody');
+const chatInput=document.getElementById('chatInput'),chatSend=document.getElementById('chatSend');
+chatBtn.addEventListener('click',()=>chatPanel.classList.add('open'));
+chatClose.addEventListener('click',()=>chatPanel.classList.remove('open'));
+const botReplies={
+  manifesto:"Our manifesto has 24 patches — startup mentorship, IoT water grids, AI agriculture, 30-day patents, and more. Scroll up to the Manifesto section.",
+  join:"Pick a role (Supporter / Volunteer / Ambassador / Donor) in the Join section and fill the 90-second form. You're in.",
+  meme:"Scroll to the War Room section. Two input lines = instant meme. Caps lock = automatic virality.",
+  cjp:"Cockroach Janta Party? We've defeated them 847 times this week. Check the live dashboard.",
+  merch:"Hoodies, caps, tees, stickers, posters — all in the Merch section. Profit goes back into village internet.",
+  contact:"DMs are open on every platform. Instagram, X, YouTube, Telegram, Discord. Or use the contact form at the bottom.",
+  default:"Good question. The full manifesto, dashboard, and merch are all on this page — scroll around. Or join the Discord for live chat with humans (kind of)."
+};
+function botAnswer(q){
+  q=q.toLowerCase();
+  if(/manifest|policy|polic|plan|24/.test(q))return botReplies.manifesto;
+  if(/join|sign|volunteer|ambassad/.test(q))return botReplies.join;
+  if(/meme|generat|war room/.test(q))return botReplies.meme;
+  if(/cjp|cockroach|defeat/.test(q))return botReplies.cjp;
+  if(/merch|hoodie|shirt|cap|stick/.test(q))return botReplies.merch;
+  if(/contact|reach|dm|discord|telegram/.test(q))return botReplies.contact;
+  return botReplies.default;
+}
+function sendMsg(){
+  const v=chatInput.value.trim();if(!v)return;
+  const u=document.createElement('div');u.className='chat-msg user';u.textContent=v;chatBody.appendChild(u);
+  chatInput.value='';chatBody.scrollTop=chatBody.scrollHeight;
+  setTimeout(()=>{
+    const b=document.createElement('div');b.className='chat-msg bot';b.textContent=botAnswer(v);chatBody.appendChild(b);
+    chatBody.scrollTop=chatBody.scrollHeight;
+  },650);
+}
+chatSend.addEventListener('click',sendMsg);
+chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg()});
+
+/* ============ PARALLAX HERO TITLE ============ */
+const heroTitle=document.querySelector('.hero-title');
+window.addEventListener('mousemove',e=>{
+  const x=(e.clientX/window.innerWidth-.5)*8;
+  const y=(e.clientY/window.innerHeight-.5)*8;
+  heroTitle.style.transform=`translate3d(${x}px,${y}px,0)`;
+});
+</script>
+</body>
+</html>
